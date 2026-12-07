@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#8E8E8C">
+<link rel="icon" href="data:,">
+<title>archive · silent sounds of the in between</title>
+<script>
+/* The look is set before the first paint: the html background and the browser colour carry the same paper as the page. */
+(function () {
+  var b = '1bit', r = '0';
+  try { var l = JSON.parse(localStorage.getItem('ssib.look') || 'null'); if (typeof l === 'string') { l = l.split('|'); if (l[0] === 'night') b = 'night'; if (l[1] === '1') r = '1'; } } catch (e) {}
+  var p = r === '1' ? '#5A120F' : (b === 'night' ? '#1D1D1F' : '#8E8E8C');
+  document.documentElement.style.backgroundColor = p;
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', p);
+})();
+</script>
+<style>
+@font-face { font-family: 'Poppins'; font-weight: 300; font-style: normal; font-display: swap; src: url(media/ui/poppins-300.ttf) format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url(media/ui/poppins-400.ttf) format('truetype'); }
+:root { --paper: #8E8E8C; --ink: #2B2A28; --ink-rgb: 43,42,40; --gridc: rgba(60,60,58,.17); --face: #96968f; --dot: #C41212; --heart: #C41212; --moon: #2A2118; --fleck: 208,152,154; --flecka: 1; --dith: .38; --fleckmul: .8; --ts: 1; --tag: #B9B9B6; }
+body[data-base="night"] { --paper: #1D1D1F; --ink: #E6E5DF; --ink-rgb: 230,229,223; --gridc: rgba(255,255,255,.085); --face: #27272A; --dot: #D21A16; --heart: #D21A16; --moon: #E4E0D4; --flecka: .6; }
+body[data-red="1"] { --paper: #5A120F; --ink: #E8574A; --ink-rgb: 232,87,74; --gridc: rgba(0,0,0,.22); --face: #4C0F0D; --dot: #4DDFA1; --heart: #B62F25; --moon: #D8382E; --fleck: 240,128,116; --flecka: .42; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background-color: #8E8E8C; transition: background-color 1.2s ease; }
+body { background: var(--paper); color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; min-height: 100vh; transition: background-color 1.2s ease, color 1.2s ease; font-size: calc(15px * var(--ts)); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+a { color: inherit; }
+.paper { position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(circle, var(--gridc) 0 1.05px, transparent 1.5px); background-size: 12.5px 12.5px; background-position: 3px 3px; z-index: 0; }
+#flecks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#dith { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: var(--dith); background-image: radial-gradient(circle, rgba(var(--ink-rgb), .5) 0 .7px, transparent 1px); background-size: 4px 4px; mix-blend-mode: multiply; }
+body[data-base="night"] #dith { mix-blend-mode: screen; opacity: calc(var(--dith) * .35); }
+.caps { font-weight: 400; text-transform: uppercase; letter-spacing: .26em; font-size: calc(10px * var(--ts)); }
+.wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 20px 80px; }
+header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--paper); border-bottom: 1px solid rgba(var(--ink-rgb), .5); flex-wrap: wrap; }
+.mark { display: block; width: 33px; height: 16px; flex: none; background: var(--ink); -webkit-mask: url(media/ui/tansi.png) center / contain no-repeat; mask: url(media/ui/tansi.png) center / contain no-repeat; }
+.moon { display: block; width: 20px; height: 22px; background: var(--moon); -webkit-mask: url(media/ui/moon.png) center / contain no-repeat; mask: url(media/ui/moon.png) center / contain no-repeat; }
+.hbtn { min-height: 44px; min-width: 40px; display: inline-grid; place-items: center; padding: 0 6px; }
+.hbtn.on { border-bottom: 1px solid var(--ink); }
+header .sp { flex: 1; }
+header h1 { margin-left: 6px; font-weight: 300; font-size: calc(15px * var(--ts)); letter-spacing: .02em; }
+.dotb i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--dot); }
+.tunep { display: none; position: fixed; z-index: 9; right: 12px; top: 64px; width: min(340px, calc(100vw - 24px)); padding: 14px 16px 10px; background: var(--paper); border: 1px solid var(--ink); }
+.tunep.open { display: block; }
+.tunep label { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tunep label span { font-weight: 400; text-transform: uppercase; letter-spacing: .2em; font-size: 10px; }
+.tunep input[type=range] { width: 100%; height: 24px; -webkit-appearance: none; appearance: none; background: transparent; accent-color: var(--ink); }
+.tunep input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.tunep input[type=range]::-moz-range-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.tunep input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); margin-top: -6px; border: 0; }
+.tunep input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 0; }
+.tunep .tn { font-size: 11px; opacity: .75; }
+.bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 16px 0 6px; }
+.bar input[type=search] { flex: 1 1 200px; min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid var(--ink); border-radius: 0; }
+.bar input::placeholder { color: rgba(var(--ink-rgb), .6); }
+.lead { max-width: 60ch; padding: 10px 0 0; opacity: .85; }
+section.sec { margin-top: 28px; }
+section.sec > h2 { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--ink); padding-top: 8px; margin-bottom: 12px; font-weight: 300; font-size: calc(16px * var(--ts)); }
+section.sec > h2 small { font-size: calc(11px * var(--ts)); opacity: .75; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 599px) { .wrap { padding-left: 12px; padding-right: 12px; } .tile .meta { padding: 6px 7px 7px; min-height: 58px; } .tile .nm { font-size: calc(11px * var(--ts)); padding-right: 4px; } .tile .ty { font-size: calc(10px * var(--ts)); padding-right: 4px; } .tile .hh { right: auto; bottom: auto; } .tile .hh svg.h { width: 15px; height: 15px; } .tile .pl { left: 4px; bottom: 4px; padding: 2px 4px; font-size: 9px; } .tile .tag-ref { font-size: calc(7px * var(--ts)); letter-spacing: .1em; padding: .25em .5em .2em; margin-top: 4px; max-width: 100%; overflow: hidden; white-space: nowrap; } }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+.tile { position: relative; display: flex; flex-direction: column; text-align: left; border: 0; background: transparent; }   /* r17s: no box round the pictures */
+.tile.hid { opacity: .45; }
+.tile.flash .im { animation: snapflash 1.8s ease 1; }
+@keyframes snapflash {
+  0%, 18% { box-shadow: 0 0 0 2px rgba(255, 181, 71, 0.9), 0 0 18px rgba(255, 181, 71, 0.32); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.tile .im { position: relative; display: block; width: 100%; aspect-ratio: 1; background: var(--face); overflow: hidden; border: 0; padding: 0; }
+.tile .im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile .pl { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; background: var(--paper); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.tile .meta { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: 44px auto auto; column-gap: 2px; align-items: center; padding: 8px 2px 10px; border-top: 0; background: transparent; }
+.tile .nm { display: block; grid-column: 1; font-weight: 400; font-size: calc(13px * var(--ts)); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 4px; min-width: 0; }
+.tile .ty { display: block; grid-column: 1 / -1; font-size: calc(11px * var(--ts)); opacity: .78; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 4px; min-width: 0; }
+.tile .tag-ref, #card .tag-ref { display: inline-block; font-weight: 400; text-transform: uppercase; letter-spacing: .26em; font-size: calc(9px * var(--ts)); border: 1px solid var(--ink); padding: .25em .7em .2em; margin-top: 6px; }
+.tile .tag-ref { grid-column: 1 / -1; margin-top: 5px; max-width: 100%; box-sizing: border-box; }
+#card .info .tag-ref { grid-column: 1; margin-top: 2px; width: max-content; justify-self: start; }
+.tile .hh { grid-column: 2; grid-row: 1; position: relative; right: auto; bottom: auto; width: 44px; height: 44px; display: grid; place-items: center; align-self: center; justify-self: center; margin: 0; flex: none; }
+.tile .nc { position: absolute; right: 0; top: 0; z-index: 2; min-width: 24px; height: 24px; padding: 0 6px; display: none; place-items: center; background: var(--paper); border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 400; }
+.tile .nc.has { display: grid; }
+.tile .ed { display: none; gap: 6px; padding: 0 10px 10px; background: var(--paper); }
+body.editing .tile .ed { display: flex; }
+.tile .ed button { border: 1px solid var(--ink); padding: 0 10px; min-height: 36px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+svg.h { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.8; }
+/* r17x: favourites use the SSIB red-mode look-dot (12px core, 44px hit, soft red glow when on), never teal. --dot stays teal in red mode for the header red-mode button only. No photolab-gallery red-mode favourite button was found (those galleries still use mint hearts), so this copies the SSIB .dotb / .pins .dot. */
+.hh, #cheart { position: relative; }
+#cheart { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.hh i, #cheart i { display: block; width: 12px; height: 12px; border-radius: 50%; background: transparent; border: 1.2px solid var(--heart, #B62F25); opacity: .55; position: relative; z-index: 1; }
+.hh.fav i, #cheart.hon i { background: var(--heart, #B62F25); border-color: var(--heart, #B62F25); opacity: 1; }
+.hh::before, #cheart::before { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; background: radial-gradient(circle closest-side, rgba(182, 47, 37, .55) 0%, rgba(182, 47, 37, .22) 32%, rgba(182, 47, 37, .08) 58%, rgba(182, 47, 37, 0) 100%); }
+.hh.fav::before, #cheart.hon::before { opacity: .95; }
+.tile .nm, .tile .ty, #cmeta, #ctitle, #csec { color: var(--ink); }
+.editor { display: none; margin-top: 14px; padding: 14px; border: 1px solid var(--ink); background: var(--paper); }
+body.editing .editor { display: block; }
+.editor h3 { font-weight: 400; margin-bottom: 8px; }
+.editor .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.editor input, .editor select { flex: 1 1 140px; min-width: 0; max-width: 100%; min-height: 44px; padding: 0 10px; background: transparent; border: 1px solid var(--ink); border-radius: 0; }
+.editor input[type=file] { padding-top: 9px; }
+.editor input[type=file]::file-selector-button { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 4px 10px; margin-right: 8px; font: inherit; }
+.editor button, .btn { border: 1px solid var(--ink); min-height: 44px; padding: 0 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; background: transparent; }
+.editor .tn { font-size: 12px; opacity: .8; margin-top: 6px; }
+.empty { padding: 14px 0; opacity: .75; }
+footer.end { position: relative; z-index: 1; padding: 30px 20px 60px; max-width: 1280px; margin: 0 auto; font-size: 12px; opacity: .85; }
+footer.end a { border-bottom: 1px solid rgba(var(--ink-rgb), .6); text-decoration: none; }
+/* ---- card viewer ---- */
+#card { position: fixed; inset: 0; z-index: 20; display: none; background: var(--paper); touch-action: pan-y; }
+#card.open { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: 1fr; }
+#card .top, #card .media, #card .info { grid-column: 1; }
+#card .media { position: relative; grid-row: 2; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; background-color: var(--paper); background-image: radial-gradient(circle, var(--gridc) 0 1.05px, transparent 1.5px); background-size: 12.5px 12.5px; }
+#card .media img, #card .media video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; justify-self: stretch; align-self: stretch; display: block; opacity: 0; -webkit-user-drag: none; user-select: none; }
+#card .media img.ready, #card .media video.ready { opacity: 1; transition: opacity .45s ease; }
+#card .top { position: relative; grid-row: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--paper); border-bottom: 1px solid rgba(var(--ink-rgb), .6); z-index: 2; }
+#card .top .ct { flex: 1; text-align: center; }
+#card .info { position: relative; grid-row: 3; z-index: 2; background: var(--paper); border-top: 1px solid var(--ink); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: end; }
+#card .info .sec { font-size: 10px; }
+#card .info h2 { font-weight: 300; font-size: calc(26px * var(--ts)); line-height: 1.15; letter-spacing: .02em; word-break: break-word; }
+#card .info .mt { font-size: calc(12px * var(--ts)); opacity: .8; }
+#card .acts { display: flex; gap: 2px; align-items: center; grid-row: 1 / span 3; grid-column: 2; }
+#card .acts button { min-width: 48px; min-height: 48px; display: grid; place-items: center; position: relative; }
+#card .acts .badge { position: absolute; right: 2px; top: 4px; font-size: 10px; font-weight: 400; min-width: 16px; text-align: center; }
+.arrow { grid-row: 2; grid-column: 1; z-index: 2; width: 48px; height: 64px; display: grid; place-items: center; align-self: center; background: var(--paper); border: 1px solid var(--ink); font-size: 22px; }
+.arrow.l { justify-self: start; border-left: 0; } .arrow.r { justify-self: end; border-right: 0; }
+#notes { display: none; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; max-height: 78%; overflow-y: auto; background: var(--paper); border-top: 1px solid var(--ink); padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+#notes.open { display: block; }
+#notes h3 { font-weight: 400; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+#notes ul { list-style: none; margin-bottom: 10px; }
+#notes li { border-bottom: 1px solid rgba(var(--ink-rgb), .35); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; }
+#notes li span.tx { flex: 1; white-space: pre-wrap; word-break: break-word; }
+#notes li small { opacity: .7; display: block; }
+#notes textarea { width: 100%; min-height: 70px; padding: 8px; background: transparent; border: 1px solid var(--ink); border-radius: 0; resize: vertical; }
+#notes .nrow { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+#notes label.k { display: flex; align-items: center; gap: 6px; font-size: 12px; min-height: 44px; }
+#notes .tn { font-size: 11px; opacity: .75; margin-top: 4px; }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 480px) { #card .info h2 { font-size: calc(22px * var(--ts)); } }
+@media (max-height: 460px) and (orientation: landscape) { #card .info { grid-template-columns: 1fr auto; padding: 8px 14px; } #card .info h2 { font-size: calc(18px * var(--ts)); } }
+</style>
+<script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add("embed");</script>
+<style>html.embed header.top { display: none; }
+/* r17s: inside the About drawer the archive lies straight on the drawer's own paper and grid (transparent here), so it reads as an inset area of the same page, with no box drawn round it.
+   Nothing here stops a scroll at the end of the list, so it carries on down the drawer. */
+html.embed, html.embed body { background: transparent !important; }
+html.embed .paper, html.embed #dith, html.embed #flecks { display: none; }
+html.embed .wrap { padding-left: 0; padding-right: 0; padding-top: 22px; padding-bottom: 30px; }
+@media (max-width: 599px) { .tile .tag-ref { letter-spacing: .12em; font-size: calc(8px * var(--ts)); max-width: 100%; overflow: hidden; white-space: nowrap; } }
+html.embed body[data-red="1"] { --ink: #B62F25; --ink-rgb: 182,47,37; }
+html.embed body[data-red="1"]:not([data-base="night"]) { --paper: #8E8E8C; --face: #96968f; }
+html.embed body[data-red="1"][data-base="night"] { --paper: #1D1D1F; --face: #27272A; }
+</style>
+</head>
+<body data-base="1bit" data-red="0">
+<div class="paper"></div><div id="dith"></div><canvas id="flecks"></canvas>
+<header class="top">
+  <a class="hbtn" href="index.html" aria-label="Back to the room"><span class="mark"></span></a>
+  <h1>archive</h1>
+  <span class="sp"></span>
+  <button class="hbtn" id="moonbtn" aria-label="Night look" aria-pressed="false"><span class="moon"></span></button>
+  <button class="hbtn dotb" id="dotbtn" aria-label="Red mode" aria-pressed="false"><i></i></button>
+</header>
+<div class="tunep" id="tunep" role="group" aria-label="Live tune">
+  <label><span>dither</span><input type="range" id="t-dith" min="0" max="100" value="38" aria-label="Dither on the paper"></label>
+  <label><span>flecks</span><input type="range" id="t-fleck" min="0" max="100" value="80" aria-label="Rose flecks on the paper"></label>
+  <label><span>grid</span><input type="range" id="t-grid" min="0" max="100" value="55" aria-label="Middot grid"></label>
+  <label><span>text</span><input type="range" id="t-text" min="85" max="140" value="100" aria-label="Text size"></label>
+  <div class="tn">Live. Nothing is saved.</div>
+</div>
+<main class="wrap">
+  <p class="lead">Everything that sits behind the room. Tap a tile to open it full screen. Tap the heart to keep it up top.</p>
+  <div class="bar">
+    <input type="search" id="q" placeholder="search the archive" aria-label="Search the archive">
+    <span class="caps" id="count"></span>
+  </div>
+  <div class="editor" id="editor">
+    <h3>Add to the archive</h3>
+    <div class="row">
+      <input id="a-name" placeholder="name" aria-label="Name">
+      <input id="a-sec" list="secs" placeholder="section" aria-label="Section"><datalist id="secs"></datalist>
+      <input id="a-use" placeholder="for (application, site, deck, clip, prototype)" aria-label="Used for">
+    </div>
+    <div class="row">
+      <input id="a-url" placeholder="a link (image, mp4, mp3, Drive or Vimeo)" aria-label="Link">
+      <input id="a-file" type="file" accept="image/*,video/*,audio/*" aria-label="A file from this computer">
+    </div>
+    <div class="row">
+      <button id="a-add">add</button>
+      <button id="x-exp">export json</button>
+      <button id="x-imp">import json</button><input id="x-file" type="file" accept="application/json,.json" class="sr" aria-label="Import a json file">
+      <button id="x-reset">show everything again</button>
+    </div>
+    <div class="tn" id="a-msg">A file you add stays in this browser only. Export the json to keep your edits.</div>
+  </div>
+  <div id="favsec"></div>
+  <div id="secs-root"></div>
+</main>
+<footer class="end">
+  <p>Motion references have their own sheets in Drive, in the ISO folder, named "motion references dec 2".</p>
+  <p style="margin-top:8px"><a href="index.html">back to the room</a></p>
+</footer>
+
+<div id="card" role="dialog" aria-modal="true" aria-label="Archive card" aria-hidden="true">
+  <div class="media" id="cmedia"></div>
+  <div class="top"><button class="hbtn caps" id="cclose">close</button><span class="ct caps" id="cct"></span><button class="hbtn caps" id="copen" style="display:none">open link</button></div>
+  <button class="arrow l" id="cprev" aria-label="Previous card">&#8249;</button>
+  <button class="arrow r" id="cnext" aria-label="Next card">&#8250;</button>
+  <div class="info">
+    <span class="sec caps" id="csec"></span>
+    <h2 id="ctitle"></h2>
+    <span class="mt" id="cmeta"></span>
+    <span class="tag-ref caps" id="ctag" hidden>reference</span>
+    <div class="acts">
+      <button id="cheart" aria-label="Add to favourites" aria-pressed="false"><i></i></button>
+      <button id="cnotes" aria-label="Notes"><svg class="h" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="badge" id="cbadge"></span></button>
+    </div>
+  </div>
+  <div id="notes" role="group" aria-label="Notes on this card">
+    <h3><span>Notes</span><button class="btn" id="nclose">done</button></h3>
+    <ul id="nlist"></ul>
+    <textarea id="ntext" placeholder="leave a note on this card" aria-label="A note"></textarea>
+    <div class="nrow"><button class="btn" id="nadd">pin note</button><label class="k"><input type="checkbox" id="nkeep"> keep it in this browser</label></div>
+    <div class="tn">Notes last for this visit. Tick keep and they stay after you close it.</div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id), body = document.body;
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const SS = { get(k, d) { try { const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const K_EDITS = 'ssib.arch.edits', K_FAVS = 'ssib.arch.favs', K_NOTES = 'ssib.arch.notes', K_LOOK = 'ssib.look';
+let base = [], edits = LS.get(K_EDITS, { added: [], hidden: [] }), favs = LS.get(K_FAVS, []);
+const objUrls = {};
+// ---------- IndexedDB for files added from this computer
+let dbp = null;
+function db() { return dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('ssib-archive', 1); r.onupgradeneeded = () => r.result.createObjectStore('blobs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } })); }
+async function putBlob(k, b) { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('blobs', 'readwrite'); t.objectStore('blobs').put(b, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function getBlob(k) { const d = await db(); return new Promise((res, rej) => { const r = d.transaction('blobs').objectStore('blobs').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function delBlob(k) { try { const d = await db(); d.transaction('blobs', 'readwrite').objectStore('blobs').delete(k); } catch (e) {} }
+function typeOf(u, mime) { const s = (mime || '') + ' ' + u.toLowerCase(); if (/video|\.(mp4|mov|webm|m4v)(\?|$)/.test(s)) return 'video'; if (/audio|\.(mp3|m4a|wav|ogg)(\?|$)/.test(s)) return 'audio'; if (/image|\.(jpe?g|png|webp|gif|avif)(\?|$)/.test(s)) return 'image'; return 'link'; }
+// ---------- items
+function all() { return base.concat(edits.added); }
+function visible(it) { return !edits.hidden.includes(it.id); }
+async function resolve(it) {
+  if (it._url) return it;
+  if (it.blobKey) {
+    try { const b = await getBlob(it.blobKey); if (b) { it._url = URL.createObjectURL(b); } } catch (e) {}
+  }
+  if (!it._url && it.url) it._url = it.url;
+  return it;
+}
+function src(it, big) { if (it._url) return it._url; if (it.url) return it.url; if (it.blobKey) return ''; return big ? it.full : it.thumb; }
+function thumb(it) { if (it._url) return it._url; if (it.url) return it.type === 'image' ? it.url : (it.thumb || it.url); if (it.blobKey) return ''; return it.thumb; }
+// ---------- notes (session, with an optional keep)
+function allNotes() {
+  const s = SS.get(K_NOTES, {}), k = LS.get('ssib.arch.keptnotes', {}), out = {};
+  [s, k].forEach(m => Object.keys(m).forEach(id => { out[id] = out[id] || []; m[id].forEach(n => { if (!out[id].some(x => x.n === n.n)) out[id].push(n); }); }));
+  Object.keys(out).forEach(id => out[id].sort((a, b) => a.t - b.t));
+  return out;
+}
+function noteCount(id) { const n = allNotes()[id]; return n ? n.length : 0; }
+function addNote(id, text, keep) {
+  const n = { n: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now(), text, keep: !!keep };
+  const s = SS.get(K_NOTES, {}); (s[id] = s[id] || []).push(n); SS.set(K_NOTES, s);
+  if (keep) { const k = LS.get('ssib.arch.keptnotes', {}); (k[id] = k[id] || []).push(n); LS.set('ssib.arch.keptnotes', k); }
+}
+function delNote(id, n) {
+  [[SS, K_NOTES], [LS, 'ssib.arch.keptnotes']].forEach(([S, key]) => { const m = S.get(key, {}); if (m[id]) { m[id] = m[id].filter(x => x.n !== n); S.set(key, m); } });
+}
+// ---------- render grid
+const heart = '<svg class="h" viewBox="0 0 24 24"><path d="M12.4 21s-7.5-4.6-9.6-9.1C1.3 8.6 3.4 5 6.9 5c2 0 3.6 1.1 4.5 2.6C12.3 6.1 13.9 5 15.9 5c3.5 0 5.6 3.6 4.1 6.9-.1 0-7.6 9.1-7.6 9.1z"/></svg>';
+let list = [], q = '';
+function match(it) { if (!q) return true; const s = (it.name + ' ' + it.type + ' ' + it.use + ' ' + it.section).toLowerCase(); return q.toLowerCase().split(/\s+/).every(w => s.includes(w)); }
+function tile(it, ctx) {
+  const d = document.createElement('div'); d.className = 'tile' + (edits.hidden.includes(it.id) ? ' hid' : ''); d.dataset.id = it.id;
+  const nc = noteCount(it.id);
+  d.innerHTML = '<span class="nc' + (nc ? ' has' : '') + '" data-nc>' + nc + '</span><button class="im" aria-label="Open ' + esc(it.name) + '"><img loading="lazy" alt="" src="' + esc(thumb(it)) + '">' + (it.type !== 'image' ? '<span class="pl">' + esc(it.type === 'screen recording' ? 'screen' : it.type) + (it.dur ? ' ' + esc(it.dur) : '') + '</span>' : '') + '</button><div class="meta"><span class="nm">' + esc(it.name) + '</span><span class="ty">' + esc(it.type) + (it.dur ? ' · ' + esc(it.dur) : '') + ' · ' + esc(it.use) + '</span>' + (it.use === 'reference' ? '<span class="tag-ref caps">reference</span>' : '') + '<button class="hh' + (favs.includes(it.id) ? ' fav' : '') + '" aria-label="Favourite ' + esc(it.name) + '" aria-pressed="' + favs.includes(it.id) + '"><i></i></button></div><div class="ed"><button data-act="hide">' + (edits.hidden.includes(it.id) ? 'show' : 'hide') + '</button>' + (it.added ? '<button data-act="remove">remove</button>' : '') + '</div>';
+  d.querySelector('.im').addEventListener('click', () => openCard(ctx, it.id));
+  d.querySelector('.hh').addEventListener('click', () => toggleFav(it.id));
+  d.querySelectorAll('.ed button').forEach(b => b.addEventListener('click', () => b.dataset.act === 'hide' ? toggleHide(it.id) : removeItem(it.id)));
+  return d;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+let ctxLists = {};
+let pendingFlash = null;
+function render() {
+  const editing = body.classList.contains('editing');
+  const items = all().filter(it => match(it) && (editing || visible(it)));
+  const root = $('secs-root'); root.innerHTML = ''; ctxLists = {};
+  const fav = $('favsec'); fav.innerHTML = '';
+  const fl = favs.map(id => items.find(x => x.id === id)).filter(Boolean);
+  ctxLists.favs = fl.map(x => x.id);
+  if (fl.length) { const s = sec('Favourites', fl, 'favs', true); s.id = 'favs'; fav.appendChild(s); }
+  const order = []; items.forEach(it => { if (!order.includes(it.section)) order.push(it.section); });
+  order.forEach(n => { const l = items.filter(x => x.section === n); ctxLists['s:' + n] = l.map(x => x.id); root.appendChild(sec(n, l, 's:' + n)); });
+  if (!items.length) root.innerHTML = '<p class="empty">Nothing matches.</p>';
+  $('count').textContent = items.length + ' items';
+  $('secs').innerHTML = [...new Set(all().map(x => x.section))].map(s => '<option value="' + esc(s) + '">').join('');
+  if (pendingFlash) highlightSnap(pendingFlash);
+}
+function sec(name, l, ctx, isFav) {
+  const s = document.createElement('section'); s.className = 'sec';
+  s.innerHTML = '<h2>' + esc(name) + ' <small>' + l.length + '</small></h2><div class="grid"></div>';
+  l.forEach(it => s.querySelector('.grid').appendChild(tile(it, ctx)));
+  return s;
+}
+function persistEdits() { LS.set(K_EDITS, edits); }
+function toggleFav(id) { favs = favs.includes(id) ? favs.filter(x => x !== id) : [id].concat(favs); LS.set(K_FAVS, favs); render(); if (cardOpen()) paintCard(); }
+function toggleHide(id) { edits.hidden = edits.hidden.includes(id) ? edits.hidden.filter(x => x !== id) : edits.hidden.concat(id); persistEdits(); render(); }
+async function removeItem(id) { const it = edits.added.find(x => x.id === id); if (!it) return; if (it.blobKey) delBlob(it.blobKey); edits.added = edits.added.filter(x => x.id !== id); favs = favs.filter(x => x !== id); LS.set(K_FAVS, favs); persistEdits(); render(); }
+// ---------- card viewer
+let cctx = null, cid = null, cseq = [];
+function cardOpen() { return $('card').classList.contains('open'); }
+function openCard(ctx, id) { cctx = ctx; cseq = ctxLists[ctx] || [id]; cid = id; $('card').classList.add('open'); $('card').setAttribute('aria-hidden', 'false'); body.style.overflow = 'hidden'; paintCard(); $('cclose').focus(); }
+function closeCard() { $('card').classList.remove('open'); $('card').setAttribute('aria-hidden', 'true'); body.style.overflow = ''; $('cmedia').innerHTML = ''; $('notes').classList.remove('open'); render(); }
+async function paintCard() {
+  const it = all().find(x => x.id === cid); if (!it) return closeCard();
+  await resolve(it);
+  const i = cseq.indexOf(cid);
+  $('cct').textContent = (i + 1) + ' / ' + cseq.length;
+  $('csec').textContent = it.section; $('ctitle').textContent = it.name;
+  $('cmeta').textContent = it.type + (it.dur ? ' · ' + it.dur : '') + ' · for ' + it.use;
+  const tag = $('ctag'); if (tag) { const isRef = it.use === 'reference'; tag.hidden = !isRef; }
+  const m = $('cmedia'); m.innerHTML = '';
+  const external = it.url && it.type === 'link';
+  $('copen').style.display = external ? '' : 'none';
+  const show = el => { el.classList.add('ready'); };
+  async function fadeImg(im) {
+    m.appendChild(im);
+    try { if (im.decode) await im.decode(); else await new Promise((res, rej) => { im.onload = res; im.onerror = rej; if (im.complete && im.naturalWidth) res(); }); }
+    catch (e) {}
+    show(im);
+  }
+  if (it.video || (it.type === 'video' && it.url) || (it.blobKey && it.type === 'video')) {
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.controls = !!(it.url || it.blobKey);
+    v.preload = 'auto'; v.poster = it.full || it.thumb || ''; v.src = it.video || src(it, true);
+    m.appendChild(v);
+    const ready = () => show(v);
+    if (v.readyState >= 2) ready(); else v.addEventListener('loadeddata', ready, { once: true });
+    v.play().catch(() => {});
+  } else if (it.type === 'audio' && (it.url || it.blobKey)) {
+    const im = document.createElement('img'); im.alt = ''; im.src = it.full || 'media/ui/tansi.png';
+    await fadeImg(im);
+    const a = document.createElement('audio'); a.controls = true; a.src = src(it, true); a.style.cssText = 'position:absolute;left:12px;right:12px;top:64px;z-index:2;width:calc(100% - 24px)'; m.appendChild(a);
+  } else if (external) {
+    const im = document.createElement('img'); im.alt = ''; im.src = 'media/ui/tansi.png'; im.style.cssText = 'width:40%;height:auto';
+    await fadeImg(im);
+  } else {
+    const im = document.createElement('img');
+    im.alt = it.name;
+    im.decoding = 'async';
+    if (it.w && it.h) im.style.aspectRatio = it.w + ' / ' + it.h;
+    im.src = src(it, true);
+    await fadeImg(im);
+  }
+  const h = favs.includes(cid); $('cheart').classList.toggle('hon', h); $('cheart').setAttribute('aria-pressed', h);
+  const n = noteCount(cid); $('cbadge').textContent = n || ''; paintNotes();
+  [1, -1].forEach(d => { const nx = all().find(x => x.id === cseq[(i + d + cseq.length) % cseq.length]); if (nx && nx.full && !nx.video) new Image().src = nx.full; });
+}
+function go(d) { if (!cseq.length) return; const i = cseq.indexOf(cid); cid = cseq[(i + d + cseq.length) % cseq.length]; paintCard(); }
+function paintNotes() {
+  const ul = $('nlist'); ul.innerHTML = ''; const ns = allNotes()[cid] || [];
+  ns.forEach(n => { const li = document.createElement('li'); li.innerHTML = '<span class="tx">' + esc(n.text) + '<small>' + new Date(n.t).toLocaleString() + (LS.get('ssib.arch.keptnotes', {})[cid] && LS.get('ssib.arch.keptnotes', {})[cid].some(x => x.n === n.n) ? ' · kept' : '') + '</small></span><button class="btn" aria-label="Remove this note">x</button>'; li.querySelector('button').addEventListener('click', () => { delNote(cid, n.n); paintNotes(); $('cbadge').textContent = noteCount(cid) || ''; }); ul.appendChild(li); });
+  if (!ns.length) ul.innerHTML = '<li><span class="tx">No notes yet.</span></li>';
+}
+$('cclose').addEventListener('click', closeCard); $('cprev').addEventListener('click', () => go(-1)); $('cnext').addEventListener('click', () => go(1));
+$('cheart').addEventListener('click', () => toggleFav(cid));
+$('cnotes').addEventListener('click', () => { $('notes').classList.toggle('open'); if ($('notes').classList.contains('open')) $('ntext').focus(); });
+$('nclose').addEventListener('click', () => { $('notes').classList.remove('open'); render(); $('card').classList.contains('open') && null; });
+$('nadd').addEventListener('click', () => { const t = $('ntext').value.trim(); if (!t) return; addNote(cid, t, $('nkeep').checked); $('ntext').value = ''; paintNotes(); $('cbadge').textContent = noteCount(cid) || ''; });
+$('copen').addEventListener('click', () => { const it = all().find(x => x.id === cid); if (it && it.url) window.open(it.url, '_blank', 'noopener'); });
+document.addEventListener('keydown', e => {
+  if (!cardOpen()) return; const tag = (e.target.tagName || '').toLowerCase();
+  if (e.key === 'Escape') { if ($('notes').classList.contains('open')) $('notes').classList.remove('open'); else closeCard(); }
+  else if (tag !== 'textarea' && tag !== 'input') { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key.toLowerCase() === 'h') toggleFav(cid); }
+});
+let sx = null, sy = null;
+$('card').addEventListener('touchstart', e => { if (e.target.closest('#notes,.info,.top,.arrow')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$('card').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1); });
+let pdx = null;
+$('cmedia').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') pdx = e.clientX; });
+$('cmedia').addEventListener('pointerup', e => { if (pdx == null) return; const dx = e.clientX - pdx; pdx = null; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); });
+// ---------- editing: add, hide, remove, export, import
+const editbtn = $('editbtn'); if (editbtn) editbtn.addEventListener('click', () => { const on = !body.classList.contains('editing'); body.classList.toggle('editing', on); editbtn.setAttribute('aria-pressed', on); editbtn.classList.toggle('on', on); render(); });
+const msg = t => { $('a-msg').textContent = t; };
+$('a-add').addEventListener('click', async () => {
+  const name = $('a-name').value.trim(), url = $('a-url').value.trim(), f = $('a-file').files[0];
+  if (!url && !f) return msg('Add a link or pick a file first.');
+  const it = { id: 'u' + Date.now().toString(36), added: true, section: $('a-sec').value.trim() || 'Added', use: $('a-use').value.trim() || 'archive', name: name || (f ? f.name.replace(/\.[^.]+$/, '') : url.replace(/^https?:\/\//, '').slice(0, 40)) };
+  if (f) { it.type = typeOf(f.name, f.type); it.blobKey = 'b' + it.id; await putBlob(it.blobKey, f); it.fileName = f.name; }
+  else { it.url = url; it.type = typeOf(url); if (/drive\.google\.com|vimeo\.com/.test(url)) it.type = 'link'; }
+  edits.added.push(it); persistEdits(); await resolve(it);
+  ['a-name', 'a-url', 'a-sec', 'a-use'].forEach(i => $(i).value = ''); $('a-file').value = ''; msg('Added "' + it.name + '".'); render();
+});
+function dl(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+function toData(b) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }
+$('x-exp').addEventListener('click', async () => {
+  const added = []; for (const it of edits.added) { const c = Object.assign({}, it); delete c._url; if (it.blobKey) { try { const b = await getBlob(it.blobKey); if (b) c.data = await toData(b); } catch (e) {} } added.push(c); }
+  const k = LS.get('ssib.arch.keptnotes', {});
+  const out = { kind: 'ssib-archive', version: 1, saved: new Date().toISOString(), added, hidden: edits.hidden, favourites: favs, keptNotes: k };
+  dl('ssib-archive-edits.json', JSON.stringify(out, null, 1)); msg('Exported. Keep that file to save your edits.');
+});
+$('x-imp').addEventListener('click', () => $('x-file').click());
+$('x-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (j.kind !== 'ssib-archive') throw new Error('not an archive file');
+    const added = []; for (const it of (j.added || [])) { const c = Object.assign({}, it); if (c.data) { const b = await (await fetch(c.data)).blob(); c.blobKey = c.blobKey || ('b' + c.id); await putBlob(c.blobKey, b); delete c.data; } delete c._url; added.push(c); }
+    edits = { added, hidden: j.hidden || [] }; persistEdits(); favs = j.favourites || favs; LS.set(K_FAVS, favs);
+    if (j.keptNotes) LS.set('ssib.arch.keptnotes', j.keptNotes);
+    for (const it of edits.added) await resolve(it);
+    msg('Imported ' + added.length + ' added, ' + edits.hidden.length + ' hidden.'); render();
+  } catch (err) { msg('That file did not import: ' + err.message); }
+  e.target.value = '';
+});
+$('x-reset').addEventListener('click', () => { edits.hidden = []; persistEdits(); render(); msg('Everything hidden is back.'); });
+$('q').addEventListener('input', e => { q = e.target.value.trim(); render(); });
+// ---------- look and live tune
+function syncPaper() { const p = (getComputedStyle(body).getPropertyValue('--paper') || '#8E8E8C').trim(); document.documentElement.style.backgroundColor = p; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', p); }
+function setLook() { LS.set(K_LOOK, body.dataset.base + '|' + body.dataset.red); syncPaper(); drawFlecks(); }
+try { const l = (LS.get(K_LOOK, '1bit|0') + '').split('|'); body.dataset.base = l[0] || '1bit'; body.dataset.red = l[1] || '0'; $('moonbtn').setAttribute('aria-pressed', l[0] === 'night'); $('dotbtn').setAttribute('aria-pressed', l[1] === '1'); } catch (e) {}
+syncPaper();
+$('moonbtn').addEventListener('click', () => { const n = body.dataset.base !== 'night'; body.dataset.base = n ? 'night' : '1bit'; $('moonbtn').setAttribute('aria-pressed', n); setLook(); });
+$('dotbtn').addEventListener('click', () => { const r = body.dataset.red !== '1'; body.dataset.red = r ? '1' : '0'; $('dotbtn').setAttribute('aria-pressed', r); setLook(); });
+const tunebtn = $('tunebtn'); if (tunebtn) tunebtn.addEventListener('click', () => { const o = !$('tunep').classList.contains('open'); $('tunep').classList.toggle('open', o); tunebtn.setAttribute('aria-expanded', o); });
+let FLM = .8;
+$('t-dith').addEventListener('input', e => body.style.setProperty('--dith', e.target.value / 100));
+$('t-fleck').addEventListener('input', e => { FLM = e.target.value / 100; drawFlecks(); });
+$('t-grid').addEventListener('input', e => document.querySelector('.paper').style.opacity = (e.target.value / 55).toFixed(2));
+$('t-text').addEventListener('input', e => body.style.setProperty('--ts', e.target.value / 100));
+const cv = $('flecks'), cx = cv.getContext('2d');
+function drawFlecks() {
+  const w = cv.width = innerWidth, h = cv.height = innerHeight; cx.clearRect(0, 0, w, h);
+  const rgb = getComputedStyle(body).getPropertyValue('--fleck').trim() || '208,152,154', a = parseFloat(getComputedStyle(body).getPropertyValue('--flecka')) || 1;
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const n = Math.round(w * h / 14000 * FLM);
+  for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, rad = .8 + r() * 1.6; cx.fillStyle = 'rgba(' + rgb + ',' + (.5 * a) + ')'; cx.beginPath(); cx.arc(x, y, rad, 0, 6.3); cx.fill(); }
+}
+addEventListener('resize', drawFlecks); setTimeout(drawFlecks, 60); drawFlecks();
+// ---------- go
+fetch('media.json').then(r => r.json()).then(j => { base = j; for (const it of edits.added) resolve(it); return Promise.all(edits.added.map(resolve)); }).then(render).catch(() => { $('secs-root').innerHTML = '<p class="empty">The archive list did not load.</p>'; });
+function refreshFromStore() {
+  edits = LS.get(K_EDITS, edits);
+  favs = LS.get(K_FAVS, favs);
+  return Promise.all((edits.added || []).map(resolve)).then(render);
+}
+function highlightSnap(id) {
+  if (id) pendingFlash = id;
+  try { window.scrollTo(0, 0); } catch (e) {}
+  const fav = $('favsec');
+  if (fav) fav.scrollIntoView({ block: 'start' });
+  const tile = (pendingFlash && document.querySelector('.tile[data-id="' + pendingFlash + '"]')) || document.querySelector('#favsec .tile');
+  if (!tile) return false;
+  tile.classList.remove('flash');
+  void tile.offsetWidth;
+  tile.classList.add('flash');
+  clearTimeout(tile._flashT);
+  tile._flashT = setTimeout(() => { tile.classList.remove('flash'); pendingFlash = null; }, 2800);
+  return true;
+}
+window.addEventListener('message', ev => {
+  if (!ev.data) return;
+  if (ev.data.type === 'ssib-snapshot' || ev.data.type === 'ssib-open-snap') {
+    const id = ev.data.id;
+    refreshFromStore().then(() => highlightSnap(id));
+  }
+});
+window.addEventListener('storage', ev => { if (ev.key === K_EDITS || ev.key === K_FAVS) refreshFromStore(); });
+window.__archive = { favs: () => favs, edits: () => edits, refresh: refreshFromStore };
+if (location.hash === '#edit' && $('editbtn')) $('editbtn').click();
+})();
+</script>
+</body>
+</html>

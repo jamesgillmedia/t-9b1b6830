@@ -1,0 +1,47 @@
+/* In-app Vimeo: cards in the project sheet, playback in the existing reel frame (.rl). */
+.vv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; margin: 2cqw 0 1cqw; }
+.vv-card { display: flex; flex-direction: column; text-align: left; border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.vv-card:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.vv-card img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; object-position: center top; background: var(--face); }
+.vv-watch { display: block; margin: 1.6cqw 0 0; padding: 0; border: 0; background: none; font-weight: 400; text-transform: uppercase; letter-spacing: .22em; font-size: max(8px, 1.7cqw); }
+.vv-name { display: block; padding: 1.2cqw 0 1.8cqw; font-size: max(11px, 2.4cqw); line-height: 1.3; }
+
+/* Star hero: reserved after the project title. Hidden until SITE_STAR.id is filled. */
+.vv-star { margin: 5cqw 0 0; }
+.vv-star[hidden] { display: none !important; margin: 0; }
+.vv-star .vv-card { width: 100%; }
+/* Star still is 720×1466; keep that ratio, no crop and no side padding. */
+.vv-star .vv-card img { aspect-ratio: 720 / 1466; object-fit: contain; width: 100%; height: auto; background: var(--paper); }
+
+.rl-pic iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.rl.vv-on { background: #1D1D1F; left: 0; top: 0; width: 100vw; height: 100dvh; }
+.rl.vv-on .rl-pic { top: 0; bottom: 0; background: #1D1D1F center / contain no-repeat; }
+.rl.vv-on .rl-bottom, .rl.vv-on .rl-pause, .rl.vv-on .rl-tune, .rl.vv-on .rl-cap { display: none; }
+.rl.vv-on .rl-top { background: var(--paper); transition: opacity .45s ease, background-color 1.2s ease; }
+.rl.vv-on.vv-idle .rl-top { opacity: 0; pointer-events: none; }
+.vv-hit { position: absolute; inset: 0; z-index: 3; background: transparent; }
+.rl.vv-on .rl-top { z-index: 5; }
+
+@media (max-width: 520px) { .vv-row { grid-template-columns: 1fr; } }
+
+html.vvopen, html.vvopen body { overflow: hidden; }
+
+
+.vv-cap { display: block; margin-top: -0.8cqw; padding: 0 1.6cqw 1.8cqw; font-weight: 400; text-transform: uppercase; letter-spacing: .16em; font-size: max(8px, 1.55cqw); line-height: 1.45; opacity: .62; }
+.vv-card-star .vv-name { padding-bottom: 1.4cqw; }
+
+/* Silent autoplay: a small local muted looping video laid over the card's real poster; the poster stays until the first frame plays. */
+.vv-card { position: relative; }
+.vv-card .vv-live { position: absolute; display: block; border: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease; background: transparent; object-fit: cover; object-position: center top; }
+.vv-card .vv-live.on { opacity: 1; }
+
+/* The trio: the three showcase clips small, side by side, under the silent preview. */
+.vv-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw; margin: 2cqw 0 1cqw; }
+.vv-trio .vv-card { min-width: 0; }
+.vv-trio .vv-card img, .vv-trio .vv-card .vv-live { aspect-ratio: 9 / 16; object-fit: cover; object-position: center top; }
+.vv-trio .vv-name { padding: .8cqw 1cqw 1.2cqw; font-size: max(8px, 1.8cqw); line-height: 1.25; overflow-wrap: anywhere; }
+
+/* The jump line under the clip row at the top of the drawer: same caps as the other labels, no new chrome. */
+.jump { margin: 2.6cqw 0 1cqw; font-weight: 400; font-size: max(8px, 1.85cqw); letter-spacing: .05em; white-space: nowrap; line-height: 2; }
+.jump a { color: inherit; text-decoration: none; opacity: .8; }
+.jump a:hover, .jump a:focus-visible { opacity: 1; }

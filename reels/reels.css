@@ -1,0 +1,71 @@
+/* SSIB reels player · self-contained. 1-bit chrome from the page's own variables (--paper --ink --ink-rgb --gridc --dot);
+   the pictures and clips keep their true colours. No white, no mint (the red dot is the page's own --dot, used only as the small dot). */
+.rle { position: relative; margin-top: 3cqw; height: 24cqw; overflow: hidden; border: 0; background: var(--face); cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.rle:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.rle-tr { position: absolute; left: 0; top: 0; bottom: 0; display: flex; will-change: transform; }
+.rle-sg { flex: none; height: 100%; margin-right: 1.4cqw; background-repeat: no-repeat; background-position: 0 0; }
+.rle-ln { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--ink); pointer-events: none; }
+.rle-ln::after { content: ''; position: absolute; left: -1.3cqw; top: -1px; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--dot); transform: translateY(-50%); min-width: 7px; min-height: 7px; }
+.rle-cap { margin-top: 1.6cqw; font-size: max(8px, 1.9cqw); }
+
+.rl { position: fixed; z-index: 60; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-weight: 300; --rh: 92px; --rs: 1; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color 1.2s ease; }
+.rl[hidden] { display: none; }
+.rl-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--gridc) 0 1.05px, transparent 1.5px); background-size: 12.5px 12.5px; background-position: 3px 3px; opacity: var(--gk, 1); pointer-events: none; }
+.rl-pic { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.rl.land .rl-pic { top: 54px; bottom: var(--rh); }
+.rl-pic video, .rl-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; visibility: hidden; pointer-events: none; }
+.rl.land .rl-pic video, .rl.land .rl-pic img { object-fit: contain; }
+.rl.fit .rl-pic video, .rl.fit .rl-pic img { object-fit: contain; }
+.rl.fill .rl-pic video, .rl.fill .rl-pic img { object-fit: cover; }
+.rl-pic .on { visibility: visible; }
+.rl button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rl button:focus-visible, .rl [role="slider"]:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.rl-caps { font-weight: 400; text-transform: uppercase; letter-spacing: .28em; font-size: 10px; }
+.rl-top { position: absolute; left: 0; right: 0; top: 0; height: 54px; display: flex; align-items: center; gap: 8px; padding: 0 12px; z-index: 4; pointer-events: none; }
+.rl-top > * { pointer-events: auto; }
+.rl .rl-chip { white-space: nowrap; padding: 9px 10px 9px 12px; background: var(--paper); border: 1px solid var(--ink); line-height: 1; transition: background-color 1.2s ease; }
+.rl .rl-chip[aria-pressed="true"], .rl .rl-chip[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.rl-sp { flex: 1; pointer-events: none !important; }
+.rl .rl-count { padding: 9px 9px 9px 11px; background: var(--paper); border: 1px solid var(--ink); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: .12em; }
+.rl-tune { position: absolute; left: 12px; right: 12px; top: 62px; z-index: 5; display: none; padding: 14px 16px 10px; background: var(--paper); border: 1px solid var(--ink); }
+.rl-tune.open { display: block; }
+.rl-tune label { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; font-size: 11px; margin-bottom: 8px; }
+.rl-tune label span { font-weight: 400; text-transform: uppercase; letter-spacing: .22em; font-size: 9px; }
+.rl-tune input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 24px; accent-color: var(--ink); }
+.rl-tune input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.rl-tune input[type=range]::-moz-range-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.rl-tune input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); margin-top: -6px; border: 0; }
+.rl-tune input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 0; }
+.rl-tune .tn { font-size: 10px; opacity: .75; }
+.rl-tune .sep { height: 1px; background: rgba(var(--ink-rgb), .35); margin: 4px 0 10px; }
+.rl-cap { position: absolute; left: 12px; bottom: calc(var(--rh) + 12px); z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.rl-cap span { padding: 7px 9px 7px 11px; background: var(--ink); color: var(--paper); line-height: 1; }
+.rl-cap span + span { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 6px 8px 6px 10px; }
+.rl-pause { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); z-index: 3; display: none; place-items: center; pointer-events: none; }
+.rl.paused .rl-pause { display: grid; }
+.rl-pause i { display: block; width: 8px; height: 22px; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); margin-left: 0; box-sizing: border-box; width: 20px; }
+.rl-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: var(--rh); z-index: 4; background: var(--paper); border-top: 1px solid var(--ink); transition: background-color 1.2s ease; }
+.rl-bottom::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, var(--gridc) 0 1.05px, transparent 1.5px); background-size: 12.5px 12.5px; background-position: 3px 3px; opacity: var(--gk, 1); pointer-events: none; }
+.rl-bar { position: absolute; left: 14px; right: 14px; top: 0; height: 28px; touch-action: none; cursor: pointer; }
+.rl-bar .ln { position: absolute; left: 0; right: 0; top: 14px; height: 0; border-top: 1px solid rgba(var(--ink-rgb), .55); }
+.rl-bar .fl { position: absolute; left: 0; top: 13px; height: 3px; width: 0; background: var(--ink); }
+.rl-bar .kn { position: absolute; top: 14px; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink); }
+.rl-bar .tk { position: absolute; top: 9px; width: 0; height: 11px; border-left: 1px solid var(--ink); }
+.rl .rl-play { position: absolute; left: 4px; bottom: 4px; width: 44px; height: 44px; display: grid; place-items: center; z-index: 2; }
+.rl-play i { display: block; width: 0; height: 0; border-left: 14px solid var(--ink); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.rl:not(.paused) .rl-play i { width: 14px; height: 18px; border: 0; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); margin-left: 0; box-sizing: border-box; }
+.rl-rail { position: absolute; left: 52px; right: 0; bottom: 6px; height: calc(var(--rh) - 40px); overflow: hidden; cursor: grab; touch-action: none; }
+.rl.scrub .rl-rail { cursor: grabbing; }
+.rl-rail .tr { position: absolute; left: 0; top: 0; bottom: 0; display: flex; will-change: transform; }
+.rl-rail .sg { flex: none; height: 100%; margin-right: 10px; background-repeat: no-repeat; background-position: 0 0; }
+.rl-rail .ph { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); pointer-events: none; }
+.rl-rail .ph::before { content: ''; position: absolute; left: -6px; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.rl.land { --rh: 108px; }
+.rl.land .rl-rail { left: 56px; }
+@media (max-width: 460px) {
+  .rl .rl-top { gap: 5px; padding: 0 8px; }
+  .rl .rl-chip { padding: 9px 7px 9px 8px; font-size: 9px; letter-spacing: .16em; }
+  .rl .rl-count { padding: 9px 6px 9px 7px; font-size: 9px; letter-spacing: .08em; }
+}
+/* in red mode the page's --dot is the mint red dot; it stays the only mint, so our own markers use the ink there */
+body[data-red="1"] .rle-ln::after, body[data-red="1"] .rl-rail .ph::before { background: var(--accent, var(--ink)); }

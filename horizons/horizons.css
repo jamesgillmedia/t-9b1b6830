@@ -1,0 +1,72 @@
+/* SSIB Horizons Photo Lab · self-contained. 1-bit chrome from the page's variables; the pictures keep their true colours. */
+.hze { position: relative; margin-top: 3cqw; height: 34cqw; overflow: hidden; border: 0; background: var(--face); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.hze:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.hze .ln { position: absolute; left: 0; right: 0; top: 66%; border-top: 1px solid var(--ink); }
+.hze .pr { position: absolute; bottom: 34%; background-size: cover; background-position: center; }
+.hze .rf { position: absolute; top: 66%; background-size: cover; background-position: center; transform: scaleY(-1); transform-origin: 50% 50%; opacity: .22; -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%); }
+.hze-cap { margin-top: 1.6cqw; font-size: max(8px, 1.9cqw); }
+
+.hz { position: fixed; z-index: 60; overflow: hidden; background: var(--skyg, var(--paper)); color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-weight: 300; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color 1.2s ease; }
+.hz[hidden] { display: none; }
+.hz-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--gridc) 0 1.05px, transparent 1.5px); background-size: 12.5px 12.5px; background-position: 3px 3px; opacity: var(--gk, 1); pointer-events: none; }
+.hz button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.hz button:focus-visible, .hz [role="slider"]:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.hz-caps { font-weight: 400; text-transform: uppercase; letter-spacing: .28em; font-size: 10px; }
+.hz-top { position: absolute; left: 0; right: 0; top: 0; height: 54px; display: flex; align-items: center; gap: 8px; padding: 0 12px; z-index: 10; flex-wrap: nowrap; }
+.hz .hz-chip { padding: 9px 10px 9px 12px; background: var(--paper); border: 1px solid var(--ink); line-height: 1; white-space: nowrap; transition: background-color 1.2s ease; }
+.hz .hz-chip[aria-pressed="true"], .hz .hz-chip[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.hz-sp { flex: 1; }
+.hz-tune { position: absolute; left: 12px; right: 12px; top: 62px; z-index: 12; display: none; padding: 14px 16px 10px; background: var(--paper); border: 1px solid var(--ink); }
+.hz-tune.open { display: block; z-index: 12; }
+.hz-tune label { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; font-size: 11px; margin-bottom: 8px; }
+.hz-tune label span { font-weight: 400; text-transform: uppercase; letter-spacing: .22em; font-size: 9px; }
+.hz-tune input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 24px; accent-color: var(--ink); }
+.hz-tune input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.hz-tune input[type=range]::-moz-range-track { height: 2px; background: rgba(var(--ink-rgb), .45); }
+.hz-tune input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); margin-top: -6px; border: 0; }
+.hz-tune input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 0; }
+.hz-tune .sep { height: 1px; background: rgba(var(--ink-rgb), .35); margin: 4px 0 10px; }
+.hz-tune .tn { font-size: 10px; opacity: .75; }
+.hz-st { position: absolute; left: 0; right: 0; top: 54px; bottom: 96px; overflow: hidden; cursor: grab; }
+.hz-ln { position: absolute; left: 0; right: 0; border-top: 1px solid var(--ink); pointer-events: none; }
+.hz-e { position: absolute; top: 0; font-size: 9px; }
+.hz-p { position: absolute; left: 0; top: 0; will-change: transform, opacity; transform-origin: 50% 100%; }
+.hz-pics { --ex: 1; position: absolute; inset: 0; z-index: 1; }
+.hz-p img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--ex)); pointer-events: none; -webkit-user-drag: none; isolation: isolate; }
+.hz-p .rf { position: absolute; left: 0; top: 100%; width: 100%; height: 100%; transform: scaleY(-1); transform-origin: 50% 50%; opacity: .28; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to top, #000, transparent 62%); mask-image: linear-gradient(to top, #000, transparent 62%); pointer-events: none; }
+.hz-p .rf img { filter: brightness(var(--ex)); }
+.hz-p.fav::after { content: ''; position: absolute; right: 6px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.hz-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; z-index: 10; border-top: 1px solid var(--ink); background: var(--paper); display: flex; align-items: center; gap: 10px; padding: 0 12px; transition: background-color 1.2s ease; }
+.hz-info { flex: 1; min-width: 0; }
+.hz-info .t { font-size: 13px; line-height: 1.25; margin-top: 4px; }
+.hz .hz-heart { width: 52px; height: 52px; border: 1px solid var(--ink); display: grid; place-items: center; background: var(--paper); flex: none; }
+.hz-heart svg { width: 24px; height: 24px; display: block; }
+.hz-heart path { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.hz .hz-heart[aria-pressed="true"] { background: var(--ink); }
+.hz .hz-heart[aria-pressed="true"] path { fill: var(--paper); stroke: var(--paper); }
+.hz-sheet { position: absolute; left: 0; right: 0; top: 54px; bottom: 96px; overflow-y: auto; padding: 8px 12px 16px; display: none; touch-action: pan-y; }
+.hz.sheetv .hz-sheet { display: block; }
+.hz.sheetv .hz-st { display: none; }
+.hz-gr { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 8px; }
+.hz .hz-c { position: relative; aspect-ratio: 1; border: 0; overflow: hidden; padding: 0; }
+.hz-c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--ex)); isolation: isolate; }
+.hz-c b { position: absolute; left: 0; top: 0; padding: 3px 5px 3px 6px; background: var(--paper); color: var(--ink); font-weight: 400; font-size: 9px; letter-spacing: .12em; line-height: 1; }
+.hz-c.cur { outline: 0; box-shadow: 0 3px 0 -1px var(--ink); }   /* r17s: the current one is marked by a short underline, not a box */
+.hz-c.fav::after { content: ''; position: absolute; right: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.hz.land .hz-gr { --cols: 6; }
+.hz-full { position: absolute; inset: 0; z-index: 200; background: var(--paper); display: none; touch-action: none; }
+.hz-full.on { display: flex; flex-direction: column; }
+.hz-full .hz-full-top { flex: none; height: 54px; display: flex; align-items: center; padding: 0 12px; }
+.hz-full .hz-full-pic { flex: 1; min-height: 0; position: relative; }
+.hz-full .hz-full-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: brightness(var(--ex)); isolation: isolate; }
+.hz-full .hz-full-rail { flex: none; height: 86px; border-top: 1px solid var(--ink); background: var(--paper); overflow-x: auto; overflow-y: hidden; display: flex; align-items: center; gap: 6px; padding: 8px 12px; -webkit-overflow-scrolling: touch; }
+.hz-full .hz-full-rail button { flex: none; height: 70px; width: auto; aspect-ratio: auto; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.hz-full .hz-full-rail button img { display: block; height: 70px; width: auto; max-width: 110px; object-fit: cover; filter: brightness(var(--ex)); }
+.hz-full .hz-full-rail button.on { outline: 0; box-shadow: 0 3px 0 -1px var(--ink); }
+.hz.land .hz-full .hz-full-rail { height: 72px; }
+.hz.land .hz-full .hz-full-rail button, .hz.land .hz-full .hz-full-rail button img { height: 56px; }
+@media (max-width: 460px) {
+  .hz .hz-top { gap: 5px; padding: 0 8px; }
+  .hz .hz-chip { padding: 9px 7px 9px 8px; font-size: 9px; letter-spacing: .16em; }
+}
+body[data-red="1"] .hz-p.fav::after, body[data-red="1"] .hz-c.fav::after { background: var(--accent, var(--ink)); }
